@@ -148,57 +148,17 @@
             border-color: #4a6b53;
         }
 
-        .consent {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 28px;
-            font-size: 16px;
-            color: #566759;
-        }
-
-        .consent input {
-            width: 22px;
-            height: 22px;
-            margin-top: 2px;
-            accent-color: #4a6b53;
-            flex-shrink: 0;
-        }
-
-        .consent label {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 400;
-        }
-
         .form-card .btn {
             width: 100%;
         }
 
         #message-ok {
+            display: none;
             margin-top: 20px;
             padding: 16px 20px;
             border-radius: 22px;
             background: #d6ebd9;
             font-weight: 700;
-        }
-
-        #message-erreur {
-            margin-top: 20px;
-            padding: 16px 20px;
-            border-radius: 22px;
-            background: #f6d5d5;
-            font-weight: 700;
-        }
-
-        .btn:disabled {
-            opacity: .6;
-            cursor: wait;
-        }
-
-        .hp {
-            position: absolute;
-            left: -9999px;
         }
 
         @media (max-width: 560px) {
@@ -228,7 +188,7 @@
             <h2>Inscription à un cours</h2>
             <p class="intro">Remplis le formulaire et nous te recontactons rapidement.</p>
 
-            <form id="form-inscription" action="mailsend:secondmain.reparation@gmail.com">
+            <form id="form-inscription">
                 <div class="row">
                     <div class="field">
                         <label for="prenom">Prénom</label>
@@ -268,9 +228,45 @@
                         placeholder="Tes questions, ton niveau, tes disponibilités…"></textarea>
                 </div>
 
-
                 <button type="submit" class="btn" id="btn-envoyer">S'inscrire</button>
+            </form>
 
+            <div id="message-ok">
+                Ton application e-mail va s'ouvrir avec ta demande d'inscription pré-remplie. Il ne te reste plus qu'à
+                cliquer sur « Envoyer » !
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('form-inscription').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const destinataire = 'secondmain.reparation@gmail.com';
+            const prenom = document.getElementById('prenom').value.trim();
+            const nom = document.getElementById('nom').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const tel = document.getElementById('tel').value.trim() || 'Non renseigné';
+            const cours = document.getElementById('cours').value;
+            const message = document.getElementById('message').value.trim() || 'Aucun message';
+
+            const subject = `Inscription au cours : ${cours} - ${prenom} ${nom}`;
+            const body =
+                `Bonjour,\n\n` +
+                `Je souhaite m'inscrire à un cours.\n\n` +
+                `Prénom : ${prenom}\n` +
+                `Nom : ${nom}\n` +
+                `E-mail : ${email}\n` +
+                `Téléphone : ${tel}\n` +
+                `Cours souhaité : ${cours}\n\n` +
+                `Message :\n${message}`;
+
+            const mailtoLink = `mailto:${destinataire}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            document.getElementById('message-ok').style.display = 'block';
+            window.location.href = mailtoLink;
+        });
+    </script>
 </body>
 
 </html>

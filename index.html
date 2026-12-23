@@ -260,7 +260,6 @@
                 chips.forEach(c => c.classList.remove('active'));
                 chip.classList.add('active');
 
-                // affiche uniquement la div dont l'id correspond au data-target
                 const id = chip.dataset.target;
                 panels.forEach(p => { p.hidden = (p.id !== id); });
             });
